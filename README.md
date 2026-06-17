@@ -64,3 +64,18 @@ politics instead of (or alongside) Indian politics:
 ```bash
 node --test
 ```
+
+---
+
+## Also in this repo: 📈 Live Ticker
+
+A companion **real-time financial tracker** lives in [`tracker/`](tracker/). It
+streams crypto, stock, index, and FX prices to your browser over Server-Sent
+Events with flashing price updates and live sparklines — also zero-dependency,
+also Node 18+.
+
+```bash
+cd tracker && npm start   # http://localhost:3100
+```
+
+See [`tracker/README.md`](tracker/README.md) for details.

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Ticker — Real-Time Financial Tracker</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">📈</span>
+      <h1>Live Ticker</h1>
+      <span class="tagline">real-time financial tracker</span>
+    </div>
+    <div class="controls">
+      <form id="add-form" autocomplete="off">
+        <input id="add-input" type="text" placeholder="Add ticker (BTC, aapl.us, ^spx…)" />
+        <button type="submit" title="Track symbol">＋</button>
+      </form>
+      <span id="conn" class="conn" title="Stream status">●</span>
+      <button id="theme" title="Toggle light/dark">◐</button>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="summary-item"><span class="summary-label">Tracking</span><span id="sum-count">0</span></div>
+    <div class="summary-item"><span class="summary-label">Advancing</span><span id="sum-up" class="up">0</span></div>
+    <div class="summary-item"><span class="summary-label">Declining</span><span id="sum-down" class="down">0</span></div>
+    <div class="summary-item"><span class="summary-label">Last update</span><span id="sum-time">—</span></div>
+  </section>
+
+  <main>
+    <div id="status" class="status" hidden></div>
+    <div id="board" class="board" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <p>Prices stream from Coinbase (crypto) and Stooq (stocks, indices, FX). When a source is unreachable the ticker continues on a simulated walk, flagged <span class="sim-flag">SIM</span>. Not investment advice.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
